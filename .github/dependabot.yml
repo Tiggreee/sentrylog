@@ -1,19 +1,21 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/client"
+  - package-ecosystem: npm
+    directories: [/client, /server]
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-
-  - package-ecosystem: "npm"
-    directory: "/server"
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      npm-menores:
+        update-types: [minor, patch]
+    # Major versions change APIs; they are planned upgrades, not automatic bumps. Security alerts stay on.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ["*"]
